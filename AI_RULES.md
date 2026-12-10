@@ -196,6 +196,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 |-----|-------|--------|----------|--------|
 | 00 | 2026-12-09 | Antigravity | Diagnóstico inicial | Completada |
 | 01 | 2026-12-09 | Manual | Git, repositorio en GitHub y línea base validada | Completada |
+| 02 | 2026-12-09 | Antigravity | Limpieza de la plantilla de Vite | Completada |
 
 ## Decisiones técnicas
 
