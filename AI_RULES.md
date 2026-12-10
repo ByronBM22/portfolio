@@ -200,6 +200,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 03 | 2026-12-10 | Antigravity | Sistema de diseño Dark Premium (tokens CSS) | Completada |
 | 04 | 2026-12-10 | Antigravity | Estructura de componentes y barra de navegación | Completada |
 | 05 | 2026-12-10 | Antigravity | Sección Hero | Completada |
+| 06 | 2026-12-10 | Antigravity | Sección Sobre mí | Completada |
 
 ## Decisiones técnicas
 

@@ -1,0 +1,71 @@
+/* Nomenclatura BEM: .about es el bloque; about__titulo, about__tarjeta, etc.
+   son sus elementos.
+   Mobile first: estilos base para móvil y mejoras con media query después. */
+
+.about {
+  /* --section-space es un clamp(): el espacio vertical crece con la pantalla
+     dentro de un mínimo y un máximo. */
+  padding: var(--section-space) var(--space-4);
+}
+
+/* Contenedor: max-width limita el ancho y margin-inline: auto lo centra.
+   En móvil es un Grid de una sola columna (texto y tarjeta apilados). */
+.about__contenedor {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.about__titulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.about__texto {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.about__texto:last-child {
+  margin-bottom: 0;
+}
+
+/* La tarjeta usa el token de superficie (--color-surface): es un tono un poco
+   más claro que el fondo de la página, lo que la separa visualmente sin
+   recurrir a sombras ni colores nuevos. */
+.about__tarjeta {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.about__tarjeta-titulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xl);
+}
+
+/* Se conservan las viñetas nativas de la lista; padding-inline-start deja el
+   espacio donde se dibujan. */
+.about__lista {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.about__lista li + li {
+  margin-top: var(--space-2);
+}
+
+/* Desde 64rem (1024 px) pasan a dos columnas iguales con CSS Grid.
+   1fr 1fr reparte el ancho disponible en partes iguales; align-items: start
+   evita que la tarjeta se estire a la altura del texto. */
+@media (min-width: 64rem) {
+  .about__contenedor {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
