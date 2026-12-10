@@ -1,0 +1,83 @@
+/* Nomenclatura BEM: .skills es el bloque; skills__tarjeta, skills__item, etc.
+   son sus elementos.
+   Mobile first: estilos base para móvil y mejoras con media query después. */
+
+.skills {
+  padding: var(--section-space) var(--space-4);
+}
+
+.skills__contenedor {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.skills__titulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.skills__nota {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+/* Grid de tarjetas: una columna en móvil. Con media queries se añaden más
+   columnas a medida que hay espacio (2 desde 48rem y 3 desde 64rem). */
+.skills__grupos {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.skills__tarjeta {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.skills__tarjeta-titulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xl);
+}
+
+.skills__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Flexbox con space-between: el nombre queda a la izquierda y el nivel a la
+   derecha. flex-wrap permite que bajen a otra línea si no caben, y gap deja
+   un espacio mínimo entre ellos. */
+.skills__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skills__item:last-child {
+  border-bottom: none;
+}
+
+.skills__nivel {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48rem) {
+  .skills__grupos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .skills__grupos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
