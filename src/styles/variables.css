@@ -83,7 +83,7 @@
      /* Ancho máximo del contenido para que no se estire en pantallas grandes. */
      --container-max: 70rem;
 
-     /* Espacio vertical de cada secci\u00f3n: crece con el ancho de pantalla,
-       entre 3rem (m\u00ednimo) y 6rem (m\u00e1ximo). */
+     /* Espacio vertical de cada sección: crece con el ancho de pantalla,
+       entre 3rem (mínimo) y 6rem (máximo). */
      --section-space: clamp(3rem, 8vw, 6rem);
 }
