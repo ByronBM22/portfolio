@@ -4,6 +4,20 @@
    cualquier regla; solo los comentarios pueden preceder. */
 @import './styles/variables.css';
 
+/* El header es sticky y tapa la parte superior de la pantalla. Con
+   scroll-padding-top, al saltar a un ancla (#proyectos) el navegador deja ese
+   espacio libre y el título de la sección no queda oculto bajo el header. */
+html {
+  scroll-padding-top: var(--navbar-height);
+}
+
+/* TEMPORAL: estilo de las secciones provisionales. Se eliminará cuando
+   existan las secciones reales. */
+.seccion-provisional {
+  min-height: 60vh;
+  padding: var(--space-6) var(--space-4);
+}
+
 /* Hace que el ancho y el alto incluyan el relleno (padding) y el borde,
    lo que facilita calcular tamaños. */
 *,

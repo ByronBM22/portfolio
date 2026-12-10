@@ -1,0 +1,121 @@
+/* Nomenclatura BEM (Bloque, Elemento, Modificador):
+   - Bloque: componente independiente        -> .navbar
+   - Elemento: parte del bloque (doble _)    -> .navbar__enlace
+   - Modificador: variante o estado (doble -) -> .navbar__menu--abierto
+   Así los nombres son claros y no chocan con otros componentes.
+
+   Mobile first: primero se escriben los estilos para pantallas pequeñas y
+   después se añaden mejoras para pantallas grandes con media queries. */
+
+/* position: sticky mantiene el header en su lugar normal hasta que el scroll
+   lo alcanza; entonces se "pega" en top: 0 y se queda visible. */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--navbar-height);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: var(--space-4);
+}
+
+/* Skip link: fuera de pantalla hasta que recibe el foco del teclado. */
+.navbar__skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+
+.navbar__skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.navbar__marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar__boton {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  color: var(--color-text);
+  font: inherit;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.navbar__boton:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* En móvil el menú está oculto (display: none también lo saca del orden de
+   tabulación) y se despliega debajo del header al abrirlo. */
+.navbar__menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  list-style: none;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__menu--abierto {
+  display: block;
+}
+
+.navbar__enlace {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.navbar__enlace:hover,
+.navbar__enlace:focus-visible {
+  color: var(--color-text);
+}
+
+/* Media query: estas reglas solo se aplican desde 48rem (768 px) de ancho. */
+@media (min-width: 48rem) {
+  .navbar__boton {
+    display: none;
+  }
+
+  /* En escritorio la lista siempre es visible y va en horizontal. */
+  .navbar__menu {
+    display: flex;
+    position: static;
+    gap: var(--space-5);
+    padding: 0;
+    border-bottom: none;
+  }
+}

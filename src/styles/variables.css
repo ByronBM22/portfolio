@@ -70,4 +70,9 @@
      visibles. Misma curva de suavizado (ease), cambia solo la duración. */
    --transition-fast: 150ms ease;
    --transition-base: 300ms ease;
+
+    /* ---------- Layout ----------
+      Altura de la barra de navegación. Se usa también en scroll-padding-top
+      para que los anclas no queden tapados por el header fijo. */
+    --navbar-height: 4rem;
 }
