@@ -46,6 +46,13 @@ body {
   outline-offset: 2px;
 }
 
+/* <main> no es interactivo y solo recibe el foco desde el skip link (por eso
+   tiene tabIndex={-1}). Un contorno alrededor de toda la página no aporta
+   información, así que se quita solo en este caso. */
+main:focus-visible {
+  outline: none;
+}
+
 /* ::selection estiliza el texto que el usuario selecciona con el ratón. */
 ::selection {
   background-color: var(--color-accent);

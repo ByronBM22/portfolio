@@ -28,6 +28,10 @@
    --color-text: #f4f4f5;
    --color-text-muted: #a1a1aa;
 
+    /* Acento fuerte: violeta oscuro para fondos de botones, con contraste
+      suficiente frente al texto claro (el acento normal no lo tiene). */
+    --color-accent-strong: #6d28d9;
+
    /* ---------- Tipografía ----------
      Pila de fuentes del sistema: no requiere descargar nada. El navegador usa
      la primera disponible, de izquierda a derecha. */
@@ -75,4 +79,7 @@
       Altura de la barra de navegación. Se usa también en scroll-padding-top
       para que los anclas no queden tapados por el header fijo. */
     --navbar-height: 4rem;
+
+     /* Ancho máximo del contenido para que no se estire en pantallas grandes. */
+     --container-max: 70rem;
 }

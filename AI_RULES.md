@@ -199,10 +199,13 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 02 | 2026-12-09 | Antigravity | Limpieza de la plantilla de Vite | Completada |
 | 03 | 2026-12-10 | Antigravity | Sistema de diseño Dark Premium (tokens CSS) | Completada |
 | 04 | 2026-12-10 | Antigravity | Estructura de componentes y barra de navegación | Completada |
+| 05 | 2026-12-10 | Antigravity | Sección Hero | Completada |
 
 ## Decisiones técnicas
 
 <!-- Se anotan aquí las decisiones importantes y su motivo, cuando la iteración lo autorice. -->
+
+- Cada página tiene un único `<h1>`, que vive en el componente Hero.
 
 ## Convenciones del proyecto
 

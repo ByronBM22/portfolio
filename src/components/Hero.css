@@ -1,0 +1,96 @@
+/* Nomenclatura BEM: .hero es el bloque; hero__titulo, hero__boton, etc. son
+   sus elementos; hero__boton--principal es un modificador (variante).
+   Mobile first: estilos base para móvil y mejoras con media query después.
+
+   Nota: el texto (títulos, párrafos) se escribe en el JSX, no en el CSS. El
+   CSS solo describe la apariencia; el contenido pertenece al HTML/JSX. */
+
+.hero {
+  /* Flexbox: con display: flex y align-items: center el contenido queda
+     centrado verticalmente dentro de la altura mínima. */
+  display: flex;
+  align-items: center;
+  /* Primero 100vh como respaldo; los navegadores que entienden svh (altura
+     visible real en móviles, sin la barra del navegador) usan la segunda. */
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100svh - var(--navbar-height));
+  padding: var(--space-7) var(--space-4);
+}
+
+.hero__contenido {
+  /* max-width limita el ancho en pantallas grandes; margin-inline: auto lo
+     centra horizontalmente. width: 100% lo deja ocupar todo en pantallas
+     pequeñas. */
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.hero__etiqueta {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* var(--text-3xl) usa clamp(): el tamaño crece con el ancho de la pantalla
+   pero nunca baja del mínimo ni supera el máximo definidos en el token. */
+.hero__titulo {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+}
+
+.hero__texto {
+  max-width: 40rem;
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+/* En móvil los botones se apilan (columna). */
+.hero__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hero__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.hero__boton--principal {
+  background-color: var(--color-accent-strong);
+}
+
+.hero__boton--principal:hover,
+.hero__boton--principal:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.hero__boton--secundario {
+  border-color: var(--color-border);
+}
+
+.hero__boton--secundario:hover,
+.hero__boton--secundario:focus-visible {
+  border-color: var(--color-accent);
+}
+
+/* Desde 48rem (768 px) los botones van en fila. */
+@media (min-width: 48rem) {
+  .hero__acciones {
+    flex-direction: row;
+  }
+}
