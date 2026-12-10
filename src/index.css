@@ -1,5 +1,9 @@
 /* Estilos base globales del proyecto. Se importan una sola vez en main.jsx. */
 
+/* Importa los tokens de diseño (variables CSS). Un @import debe ir antes de
+   cualquier regla; solo los comentarios pueden preceder. */
+@import './styles/variables.css';
+
 /* Hace que el ancho y el alto incluyan el relleno (padding) y el borde,
    lo que facilita calcular tamaños. */
 *,
@@ -8,9 +12,42 @@
   box-sizing: border-box;
 }
 
-/* Quita el margen por defecto que el navegador aplica al body. */
+/* Estilos del cuerpo de la página, construidos con los tokens. */
 body {
+  /* Quita el margen por defecto que el navegador aplica al body. */
   margin: 0;
-  /* Fuente del sistema, con alternativas si la primera no está disponible. */
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Pide al navegador controles y barras de desplazamiento en modo oscuro. */
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  /* Altura de línea sin unidad: 1.6 veces el tamaño de letra, cómoda de leer. */
+  line-height: 1.6;
+}
+
+/* :focus-visible se activa cuando un elemento recibe el foco con el teclado.
+   Mantener un contorno visible es clave para la accesibilidad. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ::selection estiliza el texto que el usuario selecciona con el ratón. */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Respeta a quienes pidieron menos movimiento en su sistema operativo.
+   Reduce animaciones y transiciones a una duración casi nula (0.01ms) en lugar
+   de 0 para que eventos como transitionend sigan disparándose. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

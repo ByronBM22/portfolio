@@ -197,6 +197,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 00 | 2026-12-09 | Antigravity | Diagnóstico inicial | Completada |
 | 01 | 2026-12-09 | Manual | Git, repositorio en GitHub y línea base validada | Completada |
 | 02 | 2026-12-09 | Antigravity | Limpieza de la plantilla de Vite | Completada |
+| 03 | 2026-12-10 | Antigravity | Sistema de diseño Dark Premium (tokens CSS) | Completada |
 
 ## Decisiones técnicas
 
@@ -205,3 +206,5 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 ## Convenciones del proyecto
 
 <!-- Se anotan aquí los nombres, la estructura de carpetas y los estilos acordados, cuando la iteración lo autorice. -->
+
+- Los tokens de diseño viven en `src/styles/variables.css`, con nombres en inglés y kebab-case. Los componentes deben usar `var(--...)` en lugar de valores sueltos.

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   TOKENS DE DISEÑO — Sistema Dark Premium
+   ==========================================================================
+
+   ¿Qué es :root?
+   Es un selector que apunta al elemento raíz del documento (<html>).
+   Lo que se declara aquí queda disponible para toda la página.
+
+   ¿Qué es una variable CSS?
+   Es un valor con nombre que empieza con dos guiones (--color-bg). Se declara
+   una vez y se usa en cualquier regla con la función var():
+
+       background-color: var(--color-bg);
+
+   Si más adelante cambias el valor aquí, cambia en todos los lugares que
+   lo usen. Por eso los componentes deben usar var(--...) y no valores sueltos.
+   ========================================================================== */
+
+:root {
+   /* ---------- Colores ----------
+     bg: fondo de la página | surface: tarjetas y paneles sobre el fondo
+     border: líneas sutiles | accent: color de acento (violeta)
+     text: texto principal | text-muted: texto secundario */
+   --color-bg: #0b0d12;
+   --color-surface: #151922;
+   --color-border: #242a35;
+   --color-accent: #8b5cf6;
+   --color-text: #f4f4f5;
+   --color-text-muted: #a1a1aa;
+
+   /* ---------- Tipografía ----------
+     Pila de fuentes del sistema: no requiere descargar nada. El navegador usa
+     la primera disponible, de izquierda a derecha. */
+   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+   /* Escala de tamaños: sm, base y lg son fijos y van subiendo poco a poco
+     (0.875 → 1 → 1.125 rem). Los tres más grandes usan clamp(mínimo,
+     ideal, máximo): el tamaño crece con el ancho de la pantalla (vw) pero
+     nunca baja del mínimo ni supera el máximo. */
+   --text-sm: 0.875rem;
+   --text-base: 1rem;
+   --text-lg: 1.125rem;
+   --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+   --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+   --text-3xl: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+
+   /* ---------- Espaciado ----------
+     Base: 1rem (16 px por defecto). Los primeros pasos son fracciones de
+     la base (0.25, 0.5, 0.75, 1) y luego los saltos crecen (1.5, 2, 3, 4)
+     para que los espacios grandes se noten. Se usa rem para que respete el
+     tamaño de letra del usuario. */
+   --space-1: 0.25rem;
+   --space-2: 0.5rem;
+   --space-3: 0.75rem;
+   --space-4: 1rem;
+   --space-5: 1.5rem;
+   --space-6: 2rem;
+   --space-7: 3rem;
+   --space-8: 4rem;
+
+   /* ---------- Bordes (radios) ----------
+     Escala de esquinas redondeadas, cada paso más del doble que el anterior:
+     sm para elementos pequeños, md para botones y campos, lg para tarjetas. */
+   --radius-sm: 0.25rem;
+   --radius-md: 0.5rem;
+   --radius-lg: 1rem;
+
+   /* ---------- Transiciones ----------
+     fast para respuestas inmediatas (hover, foco) y base para cambios más
+     visibles. Misma curva de suavizado (ease), cambia solo la duración. */
+   --transition-fast: 150ms ease;
+   --transition-base: 300ms ease;
+}
