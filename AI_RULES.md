@@ -204,6 +204,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 07 | 2026-12-10 | Antigravity | Sección Habilidades | Completada |
 | 08 | 2026-12-13 | Antigravity | Sección Proyectos | Completada |
 | 09 | 2026-12-13 | Antigravity | Contacto y pie de página | Completada |
+| 10 | 2026-12-13 | Antigravity | Imagen de perfil en el Hero | Completada |
 
 ## Decisiones técnicas
 
@@ -217,3 +218,4 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 
 - Los tokens de diseño viven en `src/styles/variables.css`, con nombres en inglés y kebab-case. Los componentes deben usar `var(--...)` en lugar de valores sueltos.
 - Los componentes viven en `src/components/`, con un `.jsx` y un `.css` del mismo nombre. Las clases CSS usan nomenclatura BEM.
+- Las imágenes viven en `src/assets` y se importan desde los componentes; deben pesar menos de 100 KB y llevar texto alternativo.

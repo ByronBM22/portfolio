@@ -24,6 +24,39 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
+  /* Grid de una columna en móvil: los hijos (presentación e imagen) se
+     apilan. justify-items: center centra la imagen; la presentación se
+     estira a todo el ancho para mantener el texto alineado a la izquierda. */
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.hero__presentacion {
+  width: 100%;
+}
+
+/* aspect-ratio: 418 / 597 coincide con la proporción real del archivo
+   (418 x 597 px): así el navegador reserva el alto exacto antes de cargar
+   y object-fit: cover llena el cuadro sin recortar de más ni deformar la
+   ilustración. Si se aplicara border-radius: 50% sobre una imagen vertical,
+   se vería un óvalo en lugar de un círculo; y si se forzara 1 / 1 para lograr
+   un círculo, object-fit: cover recortaría parte de la cabeza o la base. Por
+   eso se usa border-radius: var(--radius-lg) en formato tarjeta vertical.
+   El fondo evita que se vea la página a través de las zonas transparentes.
+
+   order: -1 mueve el elemento al principio visual del contenedor sin cambiar
+   el HTML: el DOM sigue teniendo primero el texto (mejor orden de lectura),
+   pero en móvil la imagen se muestra arriba. */
+.hero__avatar {
+  order: -1;
+  width: clamp(8rem, 24vw, 14rem);
+  height: auto;
+  aspect-ratio: 418 / 597;
+  object-fit: cover;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 .hero__etiqueta {
@@ -92,5 +125,25 @@
 @media (min-width: 48rem) {
   .hero__acciones {
     flex-direction: row;
+  }
+}
+
+/* Desde 64rem (1024 px), dos columnas con Grid: la primera ocupa el
+   espacio sobrante (1fr) y la segunda se ajusta al tamaño de la imagen
+   (auto). order: 1 manda la imagen a la derecha; align-items: center las
+   centra verticalmente. */
+@media (min-width: 64rem) {
+  .hero__contenido {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .hero__presentacion {
+    width: auto;
+  }
+
+  .hero__avatar {
+    order: 1;
   }
 }
