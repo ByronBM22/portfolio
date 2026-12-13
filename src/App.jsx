@@ -2,6 +2,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
+import Projects from './components/Projects.jsx'
 
 // Un componente de React es una función de JavaScript cuyo nombre empieza
 // con mayúscula y que describe una parte de la interfaz.
@@ -19,9 +20,7 @@ function App() {
         <Hero />
         <About />
         <Skills />
-        <section id="proyectos" className="seccion-provisional">
-          <h2>Proyectos</h2>
-        </section>
+        <Projects />
         <section id="contacto" className="seccion-provisional">
           <h2>Contacto</h2>
         </section>
