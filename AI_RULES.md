@@ -203,6 +203,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 06 | 2026-12-10 | Antigravity | Sección Sobre mí | Completada |
 | 07 | 2026-12-10 | Antigravity | Sección Habilidades | Completada |
 | 08 | 2026-12-13 | Antigravity | Sección Proyectos | Completada |
+| 09 | 2026-12-13 | Antigravity | Contacto y pie de página | Completada |
 
 ## Decisiones técnicas
 

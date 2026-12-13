@@ -3,6 +3,8 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
+import Contact from './components/Contact.jsx'
+import Footer from './components/Footer.jsx'
 
 // Un componente de React es una función de JavaScript cuyo nombre empieza
 // con mayúscula y que describe una parte de la interfaz.
@@ -15,16 +17,13 @@ function App() {
       <Navbar />
       {/* tabIndex={-1} permite que el skip link enfoque <main> por código. */}
       <main id="contenido" tabIndex={-1}>
-        {/* TEMPORAL: estas secciones solo sirven de destino a los enlaces de
-            la barra de navegación. Se reemplazarán por las reales. */}
         <Hero />
         <About />
         <Skills />
         <Projects />
-        <section id="contacto" className="seccion-provisional">
-          <h2>Contacto</h2>
-        </section>
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }

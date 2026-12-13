@@ -1,0 +1,41 @@
+/* Nomenclatura BEM: .footer es el bloque; footer__contenedor,
+   footer__texto y footer__enlace son sus elementos.
+   Mobile first: una columna en móvil y fila desde 48rem. */
+
+.footer {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.footer__texto {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Área táctil mínima de 2.75rem de alto. */
+.footer__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48rem) {
+  .footer__contenedor {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
