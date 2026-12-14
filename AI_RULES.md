@@ -208,6 +208,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 11 | 2026-12-13 | Antigravity | Configuración de despliegue y cabeceras de seguridad | Completada |
 | 11b | 2026-12-14 | Antigravity | Enlace de demo publicado en Projects | Completada |
 | 12a | 2026-12-14 | Antigravity | Limpieza de deuda técnica y SEO básico | Completada |
+| 12b | 2026-12-14 | Antigravity | README profesional en español | Completada |
 
 ## Decisiones técnicas
 
