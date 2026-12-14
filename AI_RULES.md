@@ -205,12 +205,14 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 08 | 2026-12-13 | Antigravity | Sección Proyectos | Completada |
 | 09 | 2026-12-13 | Antigravity | Contacto y pie de página | Completada |
 | 10 | 2026-12-13 | Antigravity | Imagen de perfil en el Hero | Completada |
+| 11 | 2026-12-13 | Antigravity | Configuración de despliegue y cabeceras de seguridad | Completada |
 
 ## Decisiones técnicas
 
 <!-- Se anotan aquí las decisiones importantes y su motivo, cuando la iteración lo autorice. -->
 
 - Cada página tiene un único `<h1>`, que vive en el componente Hero.
+- El sitio no carga recursos externos; la política de seguridad de contenido (vercel.json) solo permite recursos del propio sitio. Cualquier recurso externo nuevo requiere actualizar esa política.
 
 ## Convenciones del proyecto
 
