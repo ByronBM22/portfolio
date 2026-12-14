@@ -11,13 +11,6 @@ html {
   scroll-padding-top: var(--navbar-height);
 }
 
-/* TEMPORAL: estilo de las secciones provisionales. Se eliminará cuando
-   existan las secciones reales. */
-.seccion-provisional {
-  min-height: 60vh;
-  padding: var(--space-6) var(--space-4);
-}
-
 /* Hace que el ancho y el alto incluyan el relleno (padding) y el borde,
    lo que facilita calcular tamaños. */
 *,
@@ -71,4 +64,21 @@ main:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Utilidad global de contenido oculto visualmente: se centraliza aquí para
+   reutilizarla en cualquier componente sin duplicar reglas por bloque BEM.
+   El elemento sigue existiendo en el árbol de accesibilidad (los lectores de
+   pantalla lo leen), pero queda reducido a 1px y recortado para no verse ni
+   ocupar espacio, a diferencia de display: none o visibility: hidden. */
+.oculto-visual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

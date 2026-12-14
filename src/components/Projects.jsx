@@ -59,7 +59,7 @@ function Projects() {
                   malicioso (ataque "tabnabbing"). "noopener" corta esa
                   conexión y "noreferrer" evita enviar la página de origen.
 
-                  El <span> con "projects__oculto-visual" es contenido oculto
+                  El <span> con "oculto-visual" es contenido oculto
                   visualmente: no se ve en pantalla, pero los lectores de
                   pantalla sí lo leen, así avisan de que el enlace abre una
                   pestaña nueva. */}
@@ -72,7 +72,7 @@ function Projects() {
                     rel="noopener noreferrer"
                   >
                     Ver código
-                    <span className="projects__oculto-visual">
+                    <span className="oculto-visual">
                       {' (se abre en una pestaña nueva)'}
                     </span>
                   </a>
@@ -88,7 +88,7 @@ function Projects() {
                       rel="noopener noreferrer"
                     >
                       Ver demo
-                      <span className="projects__oculto-visual">
+                      <span className="oculto-visual">
                         {' (se abre en una pestaña nueva)'}
                       </span>
                     </a>

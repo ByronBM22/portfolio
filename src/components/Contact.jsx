@@ -59,7 +59,7 @@ function Contact() {
               "noopener" corta esa conexión y "noreferrer" evita enviar la
               página de origen.
 
-              El <span> con "contact__oculto-visual" no se ve en pantalla,
+              El <span> con "oculto-visual" no se ve en pantalla,
               pero los lectores de pantalla lo leen y avisan de que el
               enlace abre una pestaña nueva. */}
           {CONTACTOS.map((contacto) => (
@@ -73,7 +73,7 @@ function Contact() {
                 >
                   <span className="contact__medio">{contacto.nombre}</span>
                   <span className="contact__valor">{contacto.valor}</span>
-                  <span className="contact__oculto-visual">
+                  <span className="oculto-visual">
                     {' (se abre en una pestaña nueva)'}
                   </span>
                 </a>
