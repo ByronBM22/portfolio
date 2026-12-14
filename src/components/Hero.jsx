@@ -29,7 +29,7 @@ function Hero() {
           </h1>
           <p className="hero__texto">
             Creo interfaces web modernas, accesibles y adaptables a cualquier
-            dispositivo. Actualmente construyo proyectos reales con React para
+            dispositivo. Actualmente construyo proyectos reales para
             seguir creciendo como desarrollador.
           </p>
 
