@@ -206,6 +206,7 @@ Este registro solo se actualiza cuando la iteración lo autoriza expresamente, a
 | 09 | 2026-12-13 | Antigravity | Contacto y pie de página | Completada |
 | 10 | 2026-12-13 | Antigravity | Imagen de perfil en el Hero | Completada |
 | 11 | 2026-12-13 | Antigravity | Configuración de despliegue y cabeceras de seguridad | Completada |
+| 11b | 2026-12-14 | Antigravity | Enlace de demo publicado en Projects | Completada |
 
 ## Decisiones técnicas
 

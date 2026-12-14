@@ -14,6 +14,7 @@ const PROYECTOS = [
     estado: 'En desarrollo',
     tecnologias: ['React', 'Vite', 'JavaScript', 'CSS3'],
     codigo: 'https://github.com/ByronBM22/portfolio',
+    demo: 'https://portfolio-byronbm22.vercel.app/',
   },
 ]
 
